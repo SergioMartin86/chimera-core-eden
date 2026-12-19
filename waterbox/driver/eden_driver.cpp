@@ -1621,11 +1621,6 @@ extern "C" void *chimera_eden_host_pointer(uint64_t guest) {
     return process ? process->GetMemory().GetPointer(guest) : nullptr;
 }
 
-namespace Vulkan {
-CHIMERA_INVIS void (*g_chimera_picture)(const std::uint8_t *, std::uint32_t, std::uint32_t);
-CHIMERA_INVIS bool g_chimera_skip_readback;
-} // namespace Vulkan
-
 namespace chimera_eden {
 
 uint64_t frames() {
