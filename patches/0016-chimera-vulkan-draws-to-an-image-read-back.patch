@@ -32,7 +32,7 @@ diff --git a/src/video_core/renderer_vulkan/chimera_picture.h b/src/video_core/r
 new file mode 100644
 --- /dev/null
 +++ b/src/video_core/renderer_vulkan/chimera_picture.h
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,17 @@
 +// SPDX-License-Identifier: GPL-3.0-or-later
 +#pragma once
 +
