@@ -110,6 +110,12 @@ struct HostScreen {
 };
 CHIMERA_INVIS HostScreen g_host_screen;
 
+[[gnu::noinline]] void scrub_present_stack() {
+    uint8_t pad[4096];
+    std::memset(pad, 0, sizeof(pad));
+    __asm__ volatile("" : : "r"(pad) : "memory");
+}
+
 // The one GL context there is, the GPU bridge's: natively a real context
 // that one thread holds at a time (the hooks hand it over), in the sandbox
 // the host's, reached from whichever guest thread calls. Its "window" is a
@@ -153,9 +159,7 @@ struct Screen {
         return fbo;
     }
 
-    void present() {
-        if (g_host_screen.skip_readback || !opengl)
-            return;
+    [[gnu::noinline]] void present_readback() {
         if (getenv("CHIMERA_EDEN_GL_ERRORS")) {
             static unsigned long frames_seen, errors;
             for (GLenum e; (e = glGetError()) != GL_NO_ERROR;) {
@@ -198,6 +202,14 @@ struct Screen {
                 std::memcpy(to + x * 4, &pixel, 4);
             }
         }
+    }
+
+    void present() {
+        if (!opengl)
+            return;
+        if (!g_host_screen.skip_readback)
+            present_readback();
+        scrub_present_stack();
     }
 };
 Screen g_screen;
